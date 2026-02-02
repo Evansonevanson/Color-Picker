@@ -27,7 +27,7 @@ class ColorPaletteApp {
   }
 
   // A simple approximation for color names or placeholders
-  // In a real app this would use a nearest-color library
+  // In a real app this would use a nearest-color library.
   getColorName(hex) {
     return "Custom Color";
   }
