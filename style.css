@@ -1,0 +1,269 @@
+:root {
+  --font-family: "Inter", sans-serif;
+  --primary-blue: #0066ff;
+  --text-color: #333333;
+  --border-color: #e0e0e0;
+  --bg-white: #ffffff;
+  --toolbar-height: 50px;
+  --header-height: 60px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  color: var(--text-color);
+  background-color: var(--bg-white);
+  overflow: hidden; /* Prevent scrolling for the app feel */
+}
+
+/* Header */
+.navbar {
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  background: white;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.coolors-logo {
+  font-family: var(--font-family);
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--primary-blue);
+  letter-spacing: -1px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-item {
+  cursor: pointer;
+  color: #444;
+}
+
+.nav-item.highlight {
+  color: #e91e63;
+  font-weight: 600;
+}
+
+.nav-item i {
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+.nav-splitter {
+  width: 1px;
+  height: 24px;
+  background-color: #eee;
+}
+
+.btn-primary {
+  background-color: var(--primary-blue);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: #0052cc;
+}
+
+/* Toolbar */
+.toolbar {
+  height: var(--toolbar-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  background: white;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  z-index: 10;
+  position: relative;
+}
+
+.message {
+  font-size: 14px;
+  color: #888;
+  margin-left: 8px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn,
+.action-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #444;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+
+.action-btn {
+  height: 36px;
+  padding: 0 12px;
+  font-weight: 500;
+  font-size: 14px;
+  gap: 8px;
+}
+
+.icon-btn:hover,
+.action-btn:hover {
+  background-color: #f5f5f5;
+}
+
+.toolbar-splitter {
+  width: 1px;
+  height: 20px;
+  background-color: #ddd;
+  margin: 0 8px;
+}
+
+/* Palette Container */
+.palette-container {
+  height: calc(100vh - var(--header-height) - var(--toolbar-height));
+  display: flex;
+  width: 100%;
+}
+
+.color-column {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end; /* Push content to bottom */
+  padding-bottom: 80px;
+  transition: background-color 0.1s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.color-column:hover .overlay-actions {
+  opacity: 1;
+}
+
+.color-info {
+  text-align: center;
+  color: white; /* Will be calculated based on luminance */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.hex-code {
+  font-size: 26px;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  cursor: pointer;
+}
+.hex-code:hover {
+  opacity: 0.8;
+}
+
+.color-name {
+  font-size: 13px;
+  font-weight: 500;
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.lock-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 20px; /* Reduced from default */
+  color: inherit; /* Inherit color from parent (calculated text color) */
+  opacity: 0.4;
+  transition: all 0.2s;
+  margin-top: 20px;
+}
+
+.lock-btn:hover,
+.lock-btn.locked {
+  opacity: 1;
+}
+
+.overlay-actions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.05);
+  opacity: 0;
+  transition: opacity 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none; /* Let clicks pass through to column for now */
+}
+
+/* Specific button styles for color names/lock */
+.color-info button {
+  pointer-events: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .palette-container {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .color-column {
+    height: 200px;
+    flex: none;
+    width: 100%;
+    justify-content: center;
+    flex-direction: row;
+    padding-bottom: 0;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .color-info {
+    flex-direction: row;
+    margin-bottom: 0;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .lock-btn {
+    margin-top: 0;
+  }
+}

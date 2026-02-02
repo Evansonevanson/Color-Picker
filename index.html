@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coolors Clone - The super fast color schemes generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Using FontAwesome for icons as it's a reliable standard for these types of generic icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="navbar">
+        <div class="logo">
+          <span class="coolors-logo">Hexgen</span>
+        </div>
+        <nav class="nav-links">
+          <div class="nav-item dropdown">
+            Tools <i class="fa-solid fa-chevron-down"></i>
+          </div>
+          <div class="nav-item highlight">Go Pro</div>
+          <div class="nav-splitter"></div>
+          <div class="nav-item">Sign in</div>
+          <button class="btn-primary">Sign up</button>
+        </nav>
+      </header>
+
+      <div class="toolbar">
+        <div class="message">
+          Press the spacebar to generate color palettes!
+        </div>
+        <div class="actions">
+          <button class="icon-btn" title="Quick View">
+            <i class="fa-solid fa-ellipsis"></i>
+          </button>
+          <button class="icon-btn" title="Generate Method">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </button>
+          <button class="icon-btn" title="Camera">
+            <i class="fa-solid fa-camera"></i>
+          </button>
+          <button class="icon-btn" title="Collage">
+            <i class="fa-solid fa-table-cells"></i>
+          </button>
+          <button class="icon-btn" title="Contrast">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+          </button>
+          <button class="icon-btn" title="Previous">
+            <i class="fa-solid fa-arrow-left"></i>
+          </button>
+          <button class="icon-btn" title="Next">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          <div class="toolbar-splitter"></div>
+          <button class="action-btn">
+            <i class="fa-regular fa-eye"></i> View
+          </button>
+          <button class="action-btn">
+            <i class="fa-solid fa-arrow-up-from-bracket"></i> Export
+          </button>
+          <button class="action-btn">
+            <i class="fa-regular fa-heart"></i> Save
+          </button>
+          <button class="icon-btn burger">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <main class="palette-container" id="palette">
+        <!-- Colors will be injected here by Javascript -->
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
